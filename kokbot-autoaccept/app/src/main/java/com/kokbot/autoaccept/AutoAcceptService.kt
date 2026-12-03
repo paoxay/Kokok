@@ -431,7 +431,7 @@ class AutoAcceptService : AccessibilityService() {
         val now = System.currentTimeMillis()
         synchronized(clickTimes) {
             clickTimes.removeAll { now - it > 60_000L }
-            if (clickTimes.size >= Cfg.maxPerMinute) return false
+            if (Cfg.maxPerMinute > 0 && clickTimes.size >= Cfg.maxPerMinute) return false
             if (clickTimes.isNotEmpty() && now - clickTimes.last() < Cfg.cooldownMs) return false
             clickTimes.add(now)
             return true

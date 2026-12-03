@@ -109,12 +109,12 @@ object CtrlServer {
             path.endsWith("/config") -> {
                 q["minFare"]?.toLongOrNull()?.let { Cfg.minFare = it }
                 q["maxFare"]?.toLongOrNull()?.let { Cfg.maxFare = it }
-                q["cooldownMs"]?.toLongOrNull()?.let { Cfg.cooldownMs = it.coerceIn(1000L, 120_000L) }
-                q["maxPerMinute"]?.toIntOrNull()?.let { Cfg.maxPerMinute = it.coerceIn(1, 60) }
+                q["cooldownMs"]?.toLongOrNull()?.let { Cfg.cooldownMs = it.coerceAtLeast(0L) }
+                q["maxPerMinute"]?.toIntOrNull()?.let { Cfg.maxPerMinute = it.coerceAtLeast(0) }
                 q["minPerKm"]?.toLongOrNull()?.let { Cfg.minPerKm = it }
                 q["maxDistanceKm"]?.toDoubleOrNull()?.let { Cfg.maxDistanceKm = it }
                 q["minKm"]?.toDoubleOrNull()?.let { Cfg.minKm = it }
-                q["ctaDelayMs"]?.toLongOrNull()?.let { Cfg.ctaDelayMs = it.coerceIn(0L, 10_000L) }
+                q["ctaDelayMs"]?.toLongOrNull()?.let { Cfg.ctaDelayMs = it.coerceAtLeast(0L) }
                 q["confirmCta"]?.let { Cfg.confirmCta = it == "1" || it == "true" }
                 q["dryRun"]?.let { Cfg.dryRun = it != "0" }
                 q["genericCta"]?.let { Cfg.genericCta = it != "0" }

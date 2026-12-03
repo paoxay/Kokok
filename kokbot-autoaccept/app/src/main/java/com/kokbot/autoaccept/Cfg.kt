@@ -45,6 +45,11 @@ object Cfg {
     @Volatile var serverBidDelayLocked: Boolean = false
     @Volatile var serverShield: Boolean = false
     @Volatile var serverAnnounce: String = ""
+    // ---- Hero API จริง (เหมือนแอพเดิม) ----
+    /** Bearer token ที่ดักจากแอพ Kokok Hero (ใช้ได้เพราะ endpoint ข้อมูลไม่บังคับ App Check) */
+    @Volatile var heroToken: String = ""
+    @Volatile var heroName: String = ""
+    @Volatile var heroLastCheck: String = ""
     @Volatile var acceptKeywords: List<String> = listOf(
         "ຮັບວຽກ", "ຮັບອໍເດີ",
         "ຕົກລົງ", "ຍອມຮັບ",
@@ -83,6 +88,9 @@ object Cfg {
         serverBidDelayLocked = sp.getBoolean("serverBidDelayLocked", false)
         serverShield = sp.getBoolean("serverShield", false)
         serverAnnounce = sp.getString("serverAnnounce", "") ?: ""
+        heroToken = sp.getString("heroToken", "") ?: ""
+        heroName = sp.getString("heroName", "") ?: ""
+        heroLastCheck = sp.getString("heroLastCheck", "") ?: ""
         val kw = sp.getString("keywords", null)
         if (!kw.isNullOrBlank()) acceptKeywords = kw.split('|').map { it.trim() }.filter { it.isNotEmpty() }
     }
@@ -118,6 +126,9 @@ object Cfg {
             .putBoolean("serverBidDelayLocked", serverBidDelayLocked)
             .putBoolean("serverShield", serverShield)
             .putString("serverAnnounce", serverAnnounce)
+            .putString("heroToken", heroToken)
+            .putString("heroName", heroName)
+            .putString("heroLastCheck", heroLastCheck)
             .putString("keywords", acceptKeywords.joinToString("|"))
             .apply()
     }
@@ -148,6 +159,9 @@ object Cfg {
         append(",\"backendUser\":\"").append(backendUser).append("\"")
         append(",\"backendLoggedIn\":").append(backendToken.isNotEmpty())
         append(",\"backendMsg\":\"").append(backendMsg.replace("\"","'")).append("\"")
+        append(",\"heroTokenSet\":").append(heroToken.isNotEmpty())
+        append(",\"heroName\":\"").append(heroName.replace("\"","'")).append("\"")
+        append(",\"heroLastCheck\":\"").append(heroLastCheck.replace("\"","'")).append("\"")
         append(",\"serviceConnected\":").append(AutoAcceptService.instance != null)
         append(",\"strikes\":").append(LogStore.clickCount)
         append(",\"seen\":").append(LogStore.seenCount)

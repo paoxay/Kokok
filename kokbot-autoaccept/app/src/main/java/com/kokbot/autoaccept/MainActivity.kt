@@ -174,6 +174,46 @@ class MainActivity : Activity() {
 
     private fun sectionTitle(t: String): TextView = label(t, 15, TEXT, true)
 
+    private val gatedViews = ArrayList<android.view.View>()
+    private var lockView: android.view.View? = null
+    private lateinit var etHero: android.widget.EditText
+
+    private fun testHero(tv: android.widget.TextView) {
+        Cfg.heroToken = etHero.text.toString().trim()
+        Cfg.save(this)
+        if (Cfg.heroToken.isBlank()) {
+            tv.setTextColor(WARN); tv.text = "ยังไม่ได้ใส่ token"; return
+        }
+        tv.setTextColor(MUTED); tv.text = "กำลังตรวจ token..."
+        Thread {
+            val prof = HeroApi.profile()
+            val jobs = if (prof.ok) HeroApi.transports() else HeroApi.Res(-1, "")
+            val brief = if (jobs.ok) HeroApi.firstTransportBrief(jobs) else ""
+            val name = HeroApi.driverName(prof)
+            runOnUiThread {
+                if (prof.ok) {
+                    Cfg.heroName = name
+                    Cfg.heroLastCheck = System.currentTimeMillis().toString()
+                    Cfg.save(this)
+                    tv.setTextColor(ACCENT)
+                    tv.text = "✅ token ใช้ได้: " + (if (name.isBlank()) "(ไม่ทราบชื่อ)" else name) +
+                            " | " + (if (jobs.ok) "ดึงงานได้: $brief" else "ดึงงานไม่ได้ ${jobs.code}")
+                } else {
+                    tv.setTextColor(WARN)
+                    tv.text = "❌ ${prof.code}: " + prof.body.take(160)
+                }
+            }
+        }.start()
+    }
+
+    private fun applyGate() {
+        val ok = Cfg.backendToken.isNotEmpty()
+        lockView?.visibility = if (ok) android.view.View.GONE else android.view.View.VISIBLE
+        for (v in gatedViews) {
+            v.visibility = if (ok) android.view.View.VISIBLE else android.view.View.GONE
+        }
+    }
+
     private fun buildUi() {
         val sc = ScrollView(this)
         sc.setBackgroundColor(BG)
@@ -183,6 +223,9 @@ class MainActivity : Activity() {
         root.setPadding(dp(18), dp(22) + statusBarHeight(), dp(18), dp(34))
         sc.addView(root)
         setContentView(sc)
+
+        gatedViews.clear()
+        fun addGated(v: android.view.View) { root.addView(v); gatedViews.add(v) }
 
         val head = LinearLayout(this)
         head.orientation = LinearLayout.HORIZONTAL
@@ -217,7 +260,7 @@ class MainActivity : Activity() {
         swEnabled.setPadding(0, dp(10), 0, dp(6))
         m.addView(swEnabled)
         m.addView(label("แตะเปิดเพื่อสแกนออเดอร์ตลอดเวลา (ต้องเปิดสิทธิ์เข้าถึง)", 12, MUTED))
-        root.addView(m)
+        addGated(m)
 
         val p1 = card()
         p1.addView(sectionTitle("ราคาที่รับขั้นต่ำ (₭)"))
@@ -230,7 +273,7 @@ class MainActivity : Activity() {
             "35,000" to fun() { etFare.setText("35000") },
             "50,000" to fun() { etFare.setText("50000") }
         )))
-        root.addView(p1)
+        addGated(p1)
 
         val p2 = card()
         p2.addView(sectionTitle("ระยะทางขั้นต่ำ (กม.)"))
@@ -244,7 +287,7 @@ class MainActivity : Activity() {
             "5 กม." to fun() { etKm.setText("5") },
             "10 กม." to fun() { etKm.setText("10") }
         )))
-        root.addView(p2)
+        addGated(p2)
 
         val p3 = card()
         p3.addView(sectionTitle("กดยืนยัน เอิ้นรถ อัตโนมัติ"))
@@ -267,7 +310,7 @@ class MainActivity : Activity() {
             "200" to fun() { etDelay.setText("200") },
             "500" to fun() { etDelay.setText("500") }
         )))
-        root.addView(p3)
+        addGated(p3)
 
         val p4 = card()
         p4.addView(sectionTitle("ความเร็ว / ความถี่"))
@@ -283,7 +326,7 @@ class MainActivity : Activity() {
         p4.addView(label("จำนวนครั้งสูงสุดต่อนาที", 12, MUTED))
         etMax = field(Cfg.maxPerMinute.toString(), "60", true)
         p4.addView(etMax)
-        root.addView(p4)
+        addGated(p4)
 
         val p5 = card()
         p5.addView(sectionTitle("บอทเดิม · Backend API"))
@@ -311,6 +354,12 @@ class MainActivity : Activity() {
         ))
         root.addView(p5)
 
+        val lockCard = card()
+        lockCard.addView(sectionTitle("🔒 ต้องเข้าสู่ระบบก่อน"))
+        lockCard.addView(label("ล็อกอินด้วยบัญชีบอทเดิม (ปุ่ม \"เข้าสู่ระบบเดิม\" ด้านบน) ให้สำเร็จก่อน จึงจะตั้งค่าราคา/กิโล/ความไว และเปิดใช้งานบอทได้", 12, MUTED))
+        root.addView(lockCard)
+        lockView = lockCard
+
         val p6 = card()
         p6.addView(sectionTitle("สถิติ & บันทึกสด"))
         statView = label("", 12, MUTED)
@@ -323,19 +372,36 @@ class MainActivity : Activity() {
         logView.background = round(Color.parseColor("#0A1524"), 12)
         logView.setPadding(dp(12), dp(10), dp(12), dp(10))
         p6.addView(logView)
-        root.addView(p6)
+        addGated(p6)
 
-        root.addView(row(
+        addGated(row(
             button("บันทึกการตั้งค่า", true) { saveAll() },
             button("สิทธิ์เข้าใช้งาน", false) { openA11y() }
         ))
         val gap2 = Space(this)
         gap2.layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, dp(12))
-        root.addView(gap2)
-        root.addView(row(
+        addGated(gap2)
+        val heroCard = card()
+        heroCard.addView(sectionTitle("API จริง (เหมือนแอพเดิม)"))
+        heroCard.addView(label("วาง Bearer token ของ Kokok Hero ที่ดักได้จาก traffic — ใช้ได้กับ /accounts/* และ /transports/* โดยไม่ต้องมี App Check", 12, MUTED))
+        etHero = field(Cfg.heroToken, "hero Bearer token", false)
+        heroCard.addView(etHero)
+        val heroState = label(
+            if (Cfg.heroToken.isBlank()) "ยังไม่มี token — งานจะยังไม่ยิงบิดจริง" else "มี token แล้ว: " + (if (Cfg.heroName.isBlank()) "ยังไม่ตรวจ" else Cfg.heroName),
+            12, if (Cfg.heroToken.isBlank()) WARN else ACCENT
+        )
+        heroCard.addView(row(
+            button("ตรวจ token + ดูงาน", true) { testHero(heroState) },
+            button("ล้าง token", false) { etHero.setText(""); Cfg.heroToken = ""; Cfg.heroName = ""; Cfg.save(this); heroState.setTextColor(WARN); heroState.text = "ล้าง token แล้ว" }
+        ))
+        heroCard.addView(heroState)
+        addGated(heroCard)
+
+        addGated(row(
             button("เปิดแอปคนขับ", false) { openDriver() },
             button("บันทึก & สแกนใหม่", false) { saveAll(); rescan() }
         ))
+        applyGate()
     }
 
     private fun num(e: EditText, def: Long): Long = e.text.toString().trim().toLongOrNull() ?: def
@@ -348,9 +414,10 @@ class MainActivity : Activity() {
         var delay = num(etDelay, Cfg.ctaDelayMs)
         if (delay < 0) delay = 0
         var cool = num(etCool, Cfg.cooldownMs)
-        if (cool < 200) cool = 200
+        if (cool < 0) cool = 0
         var mx = num(etMax, Cfg.maxPerMinute.toLong()).toInt()
-        if (mx < 1) mx = 1
+        if (mx < 0) mx = 0
+        Cfg.heroToken = etHero.text.toString().trim()
 
         Cfg.minFare = fare
         Cfg.minKm = km
@@ -375,6 +442,7 @@ class MainActivity : Activity() {
             ui.post {
                 backendState.setTextColor(if (ok) ACCENT else WARN)
                 backendState.text = msg
+                applyGate()
             }
         }
     }
@@ -387,6 +455,7 @@ class MainActivity : Activity() {
             ui.post {
                 backendState.setTextColor(if (ok) ACCENT else WARN)
                 backendState.text = msg
+                applyGate()
             }
         }
     }

@@ -109,43 +109,30 @@ adb devices
 ```
 (ถ้ายังค้าง ให้ถอดสาย USB แล้วเสียบใหม่ / เปลี่ยนพอร์ต / ปิด-เปิด USB debugging)
 
-## 4) เชื่อมต่อหลังบ้านบอทเดิม (KOKOK Bot Login Server)
+## 6) API จริงของ Kokok Hero + ผลวิเคราะห์ "ด่านตรวจ" (black-box, ยืนยันแล้ว)
 
-แอปนี้ใช้ endpoint เดิมของบอทเก่า โดยทำสัญญาตาม `bot-server/app.py` ตรงทุกจุด
-(ล็อกอิน + อายุการใช้งาน เหมือนเดิม)
+Base: `https://api.kkmove.laosmartmobility.com/hero/v3.2`
+Header fingerprint ของแอปเดิม (ถอดจาก smali `HttpClient.smali` ของบอทเก่า):
+`User-Agent: okhttp/4.12.0`, `Accept: application/json, text/plain, * (all)`, `Content-Type: application/json`
 
-```
-POST /api/login
-  headers: X-Bot-Version: <YYYY.MM.DD>   (ต้อง >= config.min_bot_version)
-           X-Bot-Product: kokok
-  body:    {"username":"...","password":"...","device_id":"<ANDROID_ID>","app":"kokok"}
-  200  -> {"token":"...","expires_in":604800,"user_expires_at":"forever","role":"admin",
-           "features":"blacklist,shield","product":"kokok",
-           "config":{"min_bot_version":"2026.10.21","bid_delay":110,"bid_delay_locked":true,
-                     "blacklist_shield":true,"announce":"..."}}
-  403  -> {"error":"device_not_approved"}  เครื่องใหม่ ต้องอนุมัติใน /sysadmin
-          {"error":"expired"}              เวอร์ชันแอปเก่าเกินไป
-  401  -> {"error":"Invalid username or password"}
+| endpoint | ต้องมี Bearer | ต้องมี App Check | ผลทดสอบ |
+|---|---|---|---|
+| `POST /auth/signin` | – | **ใช่** | ไม่มี → `APP_INTEGRITY_TOKEN_MISSING`; มีแต่ปลอม → `APP_INTEGRITY_CHECK_FAILED` |
+| `GET /accounts/profile` | ใช่ | **ไม่** | ไม่มี token → `401 INVALID_TOKEN` (ไม่แตะ App Check) |
+| `GET /transports?annotations=distance` | ใช่ | **ไม่** | ใช้งานได้ด้วย Bearer |
+| `POST /transports/{tid}/bids` | ใช่ | **ไม่** | ยิงบิดได้ด้วย Bearer |
+| `POST /accounts/on` / `/off` | ใช่ | **ไม่** | ใช้งานได้ด้วย Bearer |
+| `POST /auth/signup` | – | **ไม่** (แต่ต้องมี authCode/OTP 6 หลัก) | `400` validate field ไม่ใช่ `403` |
 
-GET /api/check
-  headers: Authorization: Bearer <token>, X-Bot-Version, X-Bot-Product
-  200 -> {"valid":true,"expires_at":"forever","role":"admin","features":"blacklist,shield"}
-```
+**สรุปเทคนิค bypass:** ด่าน App Check ถูกติดไว้ *เฉพาะ* `/auth/signin`
+→ ไม่ต้องปลอม Play Integrity/Firebase App Check เลย ขอแค่ **Bearer token ของบัญชีจริง** 1 ตัว
+(ดักจาก traffic ของแอปจริง หรือล็อกอินในแอปจริงแล้วอ่าน token) แล้วเอามาใช้กับ
+`/accounts/*`, `/transports*`, `/bids` ได้ทันทีเหมือนแอปเดิม — ซึ่งเป็นวิธีเดียวกับที่บอทเก่าทำ
+(`AppTokenReader` อ่านค่า `intercepted_app_token` จาก prefs `koko_bot_prefs`)
 
-- `device_id` = `Settings.Secure.ANDROID_ID` ของเครื่อง (1 บัญชี = 1 เครื่อง,
-  เครื่องใหม่ต้องกดอนุมัติในหน้า `/sysadmin` ของเซิร์ฟเวอร์)
-- `X-Bot-Version` ถูกอัปเดตอัตโนมัติจาก `config.min_bot_version` ที่เซิร์ฟเวอร์ส่งกลับมา
-  (เก็บใน `Cfg.botVersion`) จึงไม่ถูกบล็อกเมื่อเซิร์ฟเวอร์อัปเวอร์ชัน
-- ค่า `bid_delay` + `bid_delay_locked` จากเซิร์ฟเวอร์ถูกนำมาใช้เป็น
-  `Cfg.ctaDelayMs` และเปิด `Cfg.confirmCta` อัตโนมัติ → กดรับงานแล้วรอตามเวลาจริง
-  ของบอทเดิม (110 ms) แล้วกดปุ่ม "เอิ้นรถ" ต่อทันที
-- อายุการใช้งานแสดงตามที่เซิร์ฟเวอร์ตอบ (`user_expires_at` / `expires_at`)
+ในแอปนี้: การ์ด **"API จริง (เหมือนแอพเดิม)"** → วาง Bearer token → กด "ตรวจ token + ดูงาน"
+จะยิง `GET /accounts/profile` และ `GET /transports` จริง แล้วโชว์ชื่อคนขับ/งานแรก
+สถานะ token ถูกบันทึกใน `Cfg.heroToken` และแสดงใน `/status` (`heroTokenSet`, `heroName`)
 
-## 5) HTTP Control API (ในเครื่อง)
-```
-GET  /status    ดูสถานะ + ค่าตั้งค่าทั้งหมด (รวม botVersion, deviceId, expiresAt, role)
-GET  /log       ดู log การสแกน/กดรับงานล่าสุด
-GET  /on | /off เปิด-ปิดการทำงาน
-GET  /set?minKm=3&ctaDelayMs=110&confirmCta=1&dryRun=0
-```
-ดีฟอลต์พอร์ต 8787 (`CtrlServer`)
+> หมายเหตุ: `X-Firebase-AppCheck` เป็น header ที่ถูกตรวจจริง (ยืนยันโดยการ bisect header)
+> และเซิร์ฟเวอร์ไม่ได้ตรวจ User-Agent / ลายเซ็น request / rate limit ใด ๆ
