@@ -109,19 +109,26 @@ object CtrlServer {
             path.endsWith("/config") -> {
                 q["minFare"]?.toLongOrNull()?.let { Cfg.minFare = it }
                 q["maxFare"]?.toLongOrNull()?.let { Cfg.maxFare = it }
-                q["cooldownMs"]?.toLongOrNull()?.let { Cfg.cooldownMs = it.coerceIn(1000L, 120_000L) }
+                q["cooldownMs"]?.toLongOrNull()?.let { Cfg.cooldownMs = it.coerceIn(200L, 120_000L) }
                 q["maxPerMinute"]?.toIntOrNull()?.let { Cfg.maxPerMinute = it.coerceIn(1, 60) }
                 q["minPerKm"]?.toLongOrNull()?.let { Cfg.minPerKm = it }
                 q["maxDistanceKm"]?.toDoubleOrNull()?.let { Cfg.maxDistanceKm = it }
                 q["minKm"]?.toDoubleOrNull()?.let { Cfg.minKm = it }
-                q["ctaDelayMs"]?.toLongOrNull()?.let { Cfg.ctaDelayMs = it.coerceIn(0L, 10_000L) }
-                q["confirmCta"]?.let { Cfg.confirmCta = it == "1" || it == "true" }
+                q["scanMs"]?.toLongOrNull()?.let { Cfg.scanMs = it.coerceIn(30L, 500L) }
+                q["dedupMs"]?.toLongOrNull()?.let { Cfg.dedupMs = it.coerceIn(5_000L, 600_000L) }
+                q["popupStuckMs"]?.toLongOrNull()?.let { Cfg.popupStuckMs = it.coerceIn(5_000L, 120_000L) }
+                q["backendUrl"]?.let { if (it.isNotBlank()) Cfg.backendUrl = it.trim() }
                 q["dryRun"]?.let { Cfg.dryRun = it != "0" }
                 q["genericCta"]?.let { Cfg.genericCta = it != "0" }
-                q["confirmCta"]?.let { Cfg.confirmCta = it != "0" }
+                q["turbo"]?.let { Cfg.turbo = it != "0" }
                 q["zones"]?.let {
                     Cfg.zones = if (it.isBlank()) emptyList()
                     else it.split('|').map { x -> x.trim() }.filter { x -> x.isNotEmpty() }
+                }
+                q["netBubble"]?.let {
+                    val on = it != "0"
+                    Cfg.netBubble = on
+                    svc?.let { s -> if (on) NetBubble.show(s) else NetBubble.hide() }
                 }
                 svc?.let { Cfg.save(it) }
                 LogStore.add("config updated minFare=" + Cfg.minFare + " dryRun=" + Cfg.dryRun)

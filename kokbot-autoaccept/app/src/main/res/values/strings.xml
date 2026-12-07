@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KokBot AutoAccept</string>
-    <string name="service_label">KokBot AutoAccept</string>
-    <string name="service_desc">อ่านราคาบนการ์ดออเดอร์ของแอพคนขับ แล้วกดรับงานอัตโนมัติเมื่อราคาถึงเกณฑ์ที่ตั้งไว้</string>
+    <string name="app_name">ຜີນ້ອຍ</string>
+    <string name="service_label">ຜີນ້ອຍ</string>
+    <string name="service_desc">ຜີນ້ອຍ — ຊ່ວຍອ່ານລາຄາໃບສັ່ງງານ ແລະ ກົດຮັບວຽກອັດຕະໂນມັດຕາມເກນທີ່ຕັ້ງໄວ້</string>
 </resources>

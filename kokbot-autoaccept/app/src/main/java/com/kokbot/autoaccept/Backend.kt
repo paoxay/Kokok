@@ -104,7 +104,6 @@ object Backend {
             try {
                 val j = JSONObject(res.second)
                 val valid = j.optBoolean("valid", false)
-                val err = j.optString("error", "")
                 if (valid) {
                     ok = true
                     Cfg.backendRole = j.optString("role", Cfg.backendRole)
@@ -115,8 +114,7 @@ object Backend {
                     msg = "ใช้งานได้ · อายุ: " + (if (Cfg.backendExpiresAt.isBlank()) "?" else Cfg.backendExpiresAt)
                     if (Cfg.backendFeatures.isNotBlank()) msg += " · " + Cfg.backendFeatures
                 } else {
-                    msg = if (err == "expired") "เวอร์ชั่นเก่า/หมดอายุ: " + j.optString("message", "")
-                    else errText(j, "ตรวจสอบไม่ผ่าน HTTP " + res.first)
+                    msg = humanError(j, res.first)
                 }
             } catch (_: Throwable) {
                 msg = "HTTP " + res.first + " · " + res.second.take(100)
@@ -124,6 +122,49 @@ object Backend {
             Cfg.backendMsg = msg
             if (ctx != null) Cfg.save(ctx)
             onDone(ok, msg)
+        }.start()
+    }
+
+    /**
+     * ตรวจสิทธิ์แบบเข้มสำหรับ service gate:
+     * - token ว่าง           → onVerdict(false)
+     * - server ตอบ valid:true → onVerdict(true)  (+ อัปเดต role/features/config ตามปกติ)
+     * - server ตอบ valid:false→ ล้าง token + onVerdict(false) (บังคับล็อกอินใหม่)
+     * - network/parse error   → ไม่เรียก onVerdict (ออฟไลน์ชั่วคราว ยังใช้งานต่อได้)
+     */
+    fun revalidate(ctx: Context?, onVerdict: (Boolean) -> Unit) {
+        if (Cfg.backendToken.isBlank()) {
+            onVerdict(false)
+            return
+        }
+        val url = Cfg.backendUrl.trimEnd('/') + "/api/check"
+        val ver = version()
+        Thread {
+            val res = getJson(url, ver)
+            var verdict: Boolean? = null
+            try {
+                val j = JSONObject(res.second)
+                if (j.optBoolean("valid", false)) {
+                    Cfg.backendRole = j.optString("role", Cfg.backendRole)
+                    Cfg.backendFeatures = j.optString("features", Cfg.backendFeatures)
+                    val ea = j.optString("expires_at", "")
+                    if (ea.isNotEmpty()) Cfg.backendExpiresAt = ea
+                    applyServerConfig(j)
+                    Cfg.backendMsg = "ใช้งานได้ · อายุ: " + (if (Cfg.backendExpiresAt.isBlank()) "?" else Cfg.backendExpiresAt)
+                    verdict = true
+                } else {
+                    Cfg.backendToken = ""
+                    // ข้อความไทยชัดเจน เช่น "⛔ บัญชีหมดอายุแล้ว — กรุณาติดต่อแอดมินเพื่อต่ออายุ"
+                    // ขึ้นบนหน้าล็อกอินทันทีที่ถูกเด้ง ผู้ใช้รู้สาเหตุเลย
+                    Cfg.backendMsg = humanError(j, res.first)
+                    verdict = false
+                }
+            } catch (_: Throwable) {
+                // ออฟไลน์/ตอบไม่เป็น JSON — คงสถานะเดิมไว้ รอรอบถัดไป
+            }
+            if (ctx != null) Cfg.save(ctx)
+            val v = verdict
+            if (v != null) onVerdict(v)
         }.start()
     }
 
@@ -136,11 +177,8 @@ object Backend {
         val locked = cfg.optBoolean("bid_delay_locked", false)
         Cfg.serverBidDelay = if (bd >= 0) bd else Cfg.serverBidDelay
         Cfg.serverBidDelayLocked = locked
-        if (bd >= 0 && locked) {
-            // บอทเดิม: หน่วงตามที่เซิร์ฟเวอร์ล็อกไว้ (110 ms) แล้วกด CTA ยืนยัน
-            Cfg.ctaDelayMs = bd
-            Cfg.confirmCta = true
-        }
+        // หมายเหตุ: บอทโหมด accessibility นี้กด ເອີ້ນລົດทันทีเสมอ (owner fix 0ms)
+        // จึงไม่นำ bid_delay ของเซิร์ฟเวอร์มาใช้เป็นการหน่วงอีกต่อไป
         Cfg.serverShield = cfg.optBoolean("blacklist_shield", false)
         Cfg.serverAnnounce = cfg.optString("announce", Cfg.serverAnnounce)
     }
@@ -165,21 +203,36 @@ object Backend {
         return def
     }
 
+    /**
+     * แปล error ของเซิร์ฟเวอร์เป็นข้อความไทยที่ผู้ใช้เข้าใจทันที
+     * หมายเหตุ: เซิร์ฟเวอร์ใช้ error "expired" 2 กรณี — แยกด้วย message
+     *   "Account expired" = บัญชีหมดอายุ / "เวอร์ชั่นแอพเก่าเกินไป..." = แอพต้องอัปเดต
+     */
+    private fun humanError(j: JSONObject, code: Int): String {
+        val err = j.optString("error", "")
+        val m = j.optString("message", "")
+        return when {
+            err == "expired" && (m.contains("Account expired") || m.contains("หมดอายุ")) ->
+                "⛔ บัญชีหมดอายุแล้ว — กรุณาติดต่อแอดมินเพื่อต่ออายุ"
+            err == "expired" ->
+                "⬆️ แอพเวอร์ชั่นเก่าเกินไป — กรุณาอัปเดตแอพบอทก่อนใช้งาน"
+            err == "Account disabled" ->
+                "⛔ บัญชีถูกปิดการใช้งาน — กรุณาติดต่อแอดมิน"
+            err == "device_not_approved" ->
+                "📱 ເຄື່ອງໃໝ່ລໍຖ້າການອະນຸມັດ — ກະລຸນາແຈ້ງແອດມິນ"
+            err == "wrong_app" ->
+                m.ifEmpty { "บัญชีนี้ใช้กับแอพบอทอื่นเท่านั้น" }
+            else -> if (m.isNotEmpty()) "ผิดพลาด (HTTP $code): $m"
+            else if (err.isNotEmpty()) "ผิดพลาด (HTTP $code): $err"
+            else "ผิดพลาด (HTTP $code)"
+        }
+    }
+
     private fun mapError(body: String, code: Int, dev: String): String {
-        val short = dev.take(8)
         return try {
-            val j = JSONObject(body)
-            val err = j.optString("error", "")
-            val m = j.optString("message", "")
-            when (err) {
-                "device_not_approved" ->
-                    "ອุปะกอนใหม่ (" + short + ") รอแอดมินอนุมัด — /sysadmin"
-                "expired" -> "version too old (need >= " + version() + ")"
-                "wrong_app" -> m.ifEmpty { "account belongs to another app" }
-                else -> if (m.isNotEmpty()) "HTTP $code - $m" else if (err.isNotEmpty()) "HTTP $code - $err" else "HTTP $code - " + body.take(100)
-            }
+            humanError(JSONObject(body), code)
         } catch (_: Throwable) {
-            "HTTP $code - " + body.take(100)
+            "ເຊື່ອມຕໍ່ບໍ່ສຳເລັດ — ກະລຸນາກວດອິນເຕີເນັດ ແລະ ລອງໃໝ່"
         }
     }
 
