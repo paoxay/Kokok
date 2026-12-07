@@ -1,0 +1,117 @@
+{
+  "document": "สถาปัตยกรรมบอท KOKOK — การรับออเดอร์และการยิงราคา",
+  "doc_type": "internal_reference",
+  "language": "th",
+  "updated": "2026-12-07",
+  "base_app": {
+    "name": "KOKOK Hero (driver)",
+    "package": "com.coconutsilo.kokkokexpress.driver",
+    "tested_base": "4.5.1 (4050100)",
+    "latest_official": "4.6.0 (4060000)"
+  },
+  "principles": [
+    "บอทไม่มีการ pull ออเดอร์เอง — งานเข้าแบบ push ผ่าน WebSocket ของแอปจริง บอทเพียงดักรับข้อความที่แอปได้รับ",
+    "บอทใช้ session ของแอปจริงทั้งหมด — token ได้จากการดัก Authorization header (hook ใน OkHttp) ไม่มีการล็อกอินแยก",
+    "กติกาเหล็ก: บอทห้ามเปิด WebSocket ของตัวเอง — การเปิดเองสร้างการเชื่อมต่อที่ 2 ทำให้ลูกค้าไม่เห็นปุ่มรับ ใช้ REST เฉพาะตอนยิงราคา",
+    "การยิงราคาเป็นแบบ non-blocking (scheduler.schedule) ไม่ใช่ Thread.sleep"
+  ],
+  "flow": [
+    {
+      "step": 1,
+      "title": "แอปจริงล็อกอินและเปิด WebSocket",
+      "detail": "wss://socket.kkmove.laosmartmobility.com/socket.io/ namespace /v3.2/client"
+    },
+    {
+      "step": 2,
+      "title": "Server ส่ง event transport:requested",
+      "detail": "payload: tid, puPlace, puCoord, doPlace, doCoord, pickup, distance, price, maxPrice, created — ไม่มีเบอร์/cid ของลูกค้า"
+    },
+    {
+      "step": 3,
+      "title": "Hook ดักข้อความในแอป",
+      "file": "apkpure-451-decode/smali_classes2/com/facebook/react/modules/websocket/WebSocketModule$connect$2.smali",
+      "detail": "onMessage() ส่งต่อให้ BotConfig.saveWsMessage()"
+    },
+    {
+      "step": 4,
+      "title": "BotService รับและแปลงข้อมูล",
+      "file": "koko-bot-android/src/BotService.java",
+      "lines": { "processInterceptedEvent": 1419, "transport_requested_branch": 1461 }
+    },
+    {
+      "step": 5,
+      "title": "ผ่านชุดตัวกรอง (ลำดับสำคัญ)",
+      "detail": "ดูรายการ filters — งานที่ไม่ผ่านถูกข้ามพร้อมเหตุผลในล็อก"
+    },
+    {
+      "step": 6,
+      "title": "ตั้งเวลายิง (bid delay)",
+      "detail": "scheduler.schedule() หน่วงตามค่าที่ตั้ง (ช่วงทดสอบ 135-300ms) แบบ non-blocking"
+    },
+    {
+      "step": 7,
+      "title": "ยิงราคาผ่าน REST",
+      "file": "koko-bot-android/src/HttpClient.java",
+      "lines": { "bid_post": 252 },
+      "detail": "POST /hero/v3.2/transports/{tid}/bids body {price, pickup} — ตอบ 201 {\"created\": \"...\"}"
+    }
+  ],
+  "key_files": [
+    {
+      "file": "WebSocketModule$connect$2.smali",
+      "role": "hook ดักข้อความ WebSocket ที่แอปรับ แล้วส่งต่อให้บอท",
+      "path": "apkpure-451-decode/smali_classes2/com/facebook/react/modules/websocket/"
+    },
+    {
+      "file": "Headers$Builder.smali",
+      "role": "hook ดัก token จาก Authorization header ของแอป (OkHttp)",
+      "path": "apkpure-451-decode/smali_classes4/okhttp3/"
+    },
+    {
+      "file": "BotService.java",
+      "role": "หัวใจบอท: รับ event, แปลง, กรอง, ตั้งเวลา, ยิง, เช็คเบอร์, จำลองทริป",
+      "path": "koko-bot-android/src/",
+      "anchor": "processInterceptedEvent():1419"
+    },
+    {
+      "file": "HttpClient.java",
+      "role": "ชั้น HTTP ทั้งหมด: ยิง bid, probe ดึงรายละเอียดงาน, รายงานหลังบ้าน",
+      "path": "koko-bot-android/src/",
+      "anchor": "bid():252"
+    }
+  ],
+  "filters": [
+    { "order": 1, "name": "trip_lock", "desc_th": "มีทริปกำลังวิ่งอยู่ ข้ามทันที" },
+    { "order": 2, "name": "dedup", "desc_th": "tid เดิมเข้าซ้ำในหน้าต่างเวลา ข้าม (กันยิงซ้ำ)" },
+    { "order": 3, "name": "distance_filter", "desc_th": "ระยะไปรับเกินค่าที่ตั้ง (เมตร) ข้าม" },
+    { "order": 4, "name": "fare_tier", "desc_th": "ราคาต่ำกว่าขั้นของ tier ที่ตั้ง ข้าม" },
+    { "order": 5, "name": "min_fare", "desc_th": "ราคาต่ำกว่าขั้นต่ำ ข้าม" },
+    { "order": 6, "name": "phone_precheck", "desc_th": "ถ้าเปิด: probe GET /transports/{tid} ดู clientPhone ก่อนตัดสินใจยิง (โหมดป้องกันเบอร์ปั่น) — ปิดอยู่จะยิงเลยแล้วเตือนภายหลัง" },
+    { "order": 7, "name": "schedule_bid", "desc_th": "ตั้งเวลายิงตามค่าหน่วง (admin ใช้ค่าตัวเอง / driver ใช้ค่าจาก server)" }
+  ],
+  "endpoints": [
+    { "purpose": "รับออเดอร์ (push)", "method": "WebSocket", "url": "wss://socket.kkmove.laosmartmobility.com/socket.io/", "namespace": "/v3.2/client" },
+    { "purpose": "ยิงราคา", "method": "POST", "url": "https://api.kkmove.laosmartmobility.com/hero/v3.2/transports/{tid}/bids", "body": { "price": "number", "pickup": "number" }, "success": "201 {created}" },
+    { "purpose": "รายละเอียดงาน / probe เช็คเบอร์", "method": "GET", "url": "https://api.kkmove.laosmartmobility.com/hero/v3.2/transports/{tid}", "note": "มี clientPhone, clientName, clientProfile" },
+    { "purpose": "ส่งพิกัด (heartbeat)", "method": "POST", "url": "https://api.kkmove.laosmartmobility.com/hero/v3.2/accounts/location" },
+    { "purpose": "หลังบ้านบอท (สิทธิ์/แพ็กเกจ)", "method": "REST", "url": "http://108.160.136.11:5050", "note": "bot-server app.py — สาย product=kokok" }
+  ],
+  "status": {
+    "as_of": "2026-12-07",
+    "base_451": "ใช้ไม่ได้ — KOKOK เปิด version gate ฝั่ง server ตั้งแต่ 3 ธ.ค. 2026 ทุกเครื่องติดหน้า This version is no longer supported",
+    "base_460": "ใช้ไม่ได้ — Firebase App Check (Play Integrity) ตรวจลายเซ็น บิลด์เซ็นเองได้ 403 App attestation failed ทุกเครื่อง (พิสูจน์แล้ว 3 ธ.ค. 2026) เฉพาะแอปทางการจาก Play บนเครื่อง ROM แท้ที่ผ่าน",
+    "summary": "ไปป์ไลน์ทั้งหมดต้องอาศัย session ของแอปจริงที่ล็อกอินได้ เมื่อแอปฐานใหม่บล็อกบิลด์ดัดแปลง บอทจึงหยุดทั้งระบบ — ลูกค้าควรกลับไปใช้แอปทางการ",
+    "alternatives": ["Flash (เจ้าของแอปอนุญาต)", "Buddy (API เปิด ยิงซ้ำได้)"]
+  },
+  "comparison": [
+    { "bot": "KOKOK", "intake": "push ผ่าน WebSocket ของแอป (hook ดัก)", "bid_endpoint": "POST /transports/{tid}/bids", "status": "หยุดใช้งาน (App Check + version gate)" },
+    { "bot": "Flash", "intake": "push ผ่าน WebSocket (Java-WebSocket, hook ดัก)", "bid_endpoint": "POST /taxi/api/v2/driver/order/{id}/offer", "status": "ใช้งานได้ (เจ้าของแอปอนุญาต)" },
+    { "bot": "Buddy", "intake": "poll ทุก 1 วินาที (POST available-ride-request)", "bid_endpoint": "POST driver-bid (บันได 3 ชั้น)", "status": "ใช้งานได้" }
+  ],
+  "code_references": [
+    { "file": "koko-bot-android/src/BotService.java", "lines": "1419, 1461" },
+    { "file": "koko-bot-android/src/HttpClient.java", "lines": "252" },
+    { "file": "buddy-bot-inject/src/com/buddybot/BuddyApi.java", "lines": "134, 177, 184" },
+    { "file": "flash-analysis/bot-src/com/flashbot/BotEngine.java", "lines": "65, 303" }
+  ]
+}
