@@ -1,0 +1,148 @@
+AUTO 09-14 20:06:32 GET dur=1830ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=130632.034&r=d08ec36&0&sig=513a93
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"Pao","OptionsCount":4,"Id":983092,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+AUTO 09-14 20:06:35 POST dur=1056ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v1/auto-assignment/filter/983092/active?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=130635.201&r=e42d895
+   req : {"filterId":983092}
+   resp: {"Success":true,"Message":"เปิดใช้งานการรับงานอัตโนมัติ","UniversalDialog":null,"Error":null}
+AUTO 09-14 21:09:36 GET dur=306ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=140935.608&r=7054cec&0&sig=581882
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"Pao","OptionsCount":4,"Id":983092,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+AUTO 09-14 21:09:37 POST dur=325ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v1/auto-assignment/filter/983092/active?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=140937.038&r=16a2a1a
+   req : {"filterId":983092}
+   resp: {"Success":true,"Message":"เปิดใช้งานการรับงานอัตโนมัติ","UniversalDialog":null,"Error":null}
+AUTO 09-14 21:14:50 GET dur=317ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v1/auto-assignment/disable?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=141449.619&r=c07fcc7&0&sig=9e63c5
+   resp: {"Success":true,"Message":"ปิดใช้งานการรับงานอัตโนมัติ","UniversalDialog":null,"Error":null}
+AUTO 09-14 21:17:13 GET dur=453ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=141712.474&r=55b690e&0&sig=8787cf
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"Pao","OptionsCount":4,"Id":983092,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+AUTO 09-14 21:17:14 POST dur=844ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v1/auto-assignment/filter/983092/active?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=141713.916&r=3010ca8
+   req : {"filterId":983092}
+   resp: {"Success":true,"Message":"เปิดใช้งานการรับงานอัตโนมัติ","UniversalDialog":null,"Error":null}
+AUTO 09-14 21:23:10 GET dur=330ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=142310.051&r=c34fff7&0&sig=202f16
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"Pao","OptionsCount":4,"Id":983092,"IsCurrent":1,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+AUTO 09-14 21:23:13 GET dur=313ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=142313.126&r=974abf2&0&sig=bba408
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"Pao","OptionsCount":4,"Id":983092,"IsCurrent":1,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+AUTO 09-14 21:26:31 GET dur=320ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=142631.027&r=c19fd27&0&sig=e0a7ae
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"Pao","OptionsCount":4,"Id":983092,"IsCurrent":1,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+AUTO 09-14 21:30:54 GET dur=266ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=143054.042&r=553698e&0&sig=dc9c2e
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"Pao","OptionsCount":4,"Id":983092,"IsCurrent":1,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+AUTO 09-14 21:46:08 GET dur=451ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=144607.859&r=c39ff27&0&sig=6db5ab
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"Pao","OptionsCount":4,"Id":983092,"IsCurrent":1,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+===== claim_capture.flows =====
+ACCEPT 09-14 19:54:54 dur=414ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756387973&time=36&autoAccept=0&latitude=18.0781962&longit
+ACCEPT 09-14 21:12:47 dur=93ms https://wds-sea.taximaxim.com/OrderAccept?ID=14395001756398315&time=36&autoAccept=0&latitude=18.0781265&longitude=102.6544566&spee
+ACCEPT 09-14 21:14:47 dur=78ms https://wds-sea.taximaxim.com/OrderAccept?ID=14395001756398069&time=36&autoAccept=0&latitude=18.0781265&longitude=102.6544566&spee
+ACCEPT 09-14 21:14:48 dur=90ms https://wds-sea.taximaxim.com/OrderAccept?ID=14395001756398572&time=36&autoAccept=0&latitude=18.0781265&longitude=102.6544566&spee
+ACCEPT 09-14 21:16:05 dur=75ms https://wds-sea.taximaxim.com/OrderAccept?ID=14395001756398768&time=36&autoAccept=0&latitude=18.0781964&longitude=102.6472168&spee
+ACCEPT 09-14 21:16:06 dur=95ms https://wds-sea.taximaxim.com/OrderAccept?ID=14395001756398663&time=36&autoAccept=0&latitude=18.0781964&longitude=102.6472168&spee
+ACCEPT 09-14 21:17:45 dur=84ms https://wds-sea.taximaxim.com/OrderAccept?ID=14395001756398926&time=36&autoAccept=0&latitude=18.078188&longitude=102.6472198&speed
+ACCEPT 09-14 21:18:26 dur=74ms https://wds-sea.taximaxim.com/OrderAccept?ID=14395001756399005&time=36&autoAccept=0&latitude=18.078188&longitude=102.6472198&speed
+ACCEPT 09-14 21:20:07 dur=73ms https://wds-sea.taximaxim.com/OrderAccept?ID=14395001756399117&time=36&autoAccept=0&latitude=18.078188&longitude=102.6472198&speed
+ACCEPT 09-14 21:20:25 dur=82ms https://wds-sea.taximaxim.com/OrderAccept?ID=14395001756398977&time=36&autoAccept=0&latitude=18.078188&longitude=102.6472198&speed
+ACCEPT 09-14 21:20:47 dur=83ms https://wds-sea.taximaxim.com/OrderAccept?ID=14395001756399208&time=36&autoAccept=0&latitude=18.078188&longitude=102.6472198&speed
+ACCEPT 09-14 21:20:48 dur=76ms https://wds-sea.taximaxim.com/OrderAccept?ID=14395001756399255&time=36&autoAccept=0&latitude=18.078188&longitude=102.6472198&speed
+ACCEPT 09-14 21:21:07 dur=86ms https://wds-sea.taximaxim.com/OrderAccept?ID=14395001756398069&time=36&autoAccept=0&latitude=18.078188&longitude=102.6472198&speed
+ACCEPT 09-14 21:21:46 dur=80ms https://wds-sea.taximaxim.com/OrderAccept?ID=14395001756399255&time=36&autoAccept=0&latitude=18.078188&longitude=102.6472198&speed
+ACCEPT 09-14 21:23:34 dur=1677ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756399448&time=36&autoAccept=0&latitude=18.0782093&longit
+ACCEPT 09-14 21:24:49 dur=1684ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756399588&time=36&autoAccept=0&latitude=18.0782093&longit
+ACCEPT 09-14 21:25:14 dur=1727ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756399404&time=36&autoAccept=0&latitude=18.0782093&longit
+ACCEPT 09-14 21:25:50 dur=1681ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756399708&time=36&autoAccept=0&latitude=18.0782093&longit
+ACCEPT 09-14 21:26:45 dur=1779ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756399765&time=36&autoAccept=0&latitude=18.0781933&longit
+ACCEPT 09-14 21:28:21 dur=1930ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756399974&time=36&autoAccept=0&latitude=18.0781265&longit
+ACCEPT 09-14 21:29:06 dur=1695ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756400065&time=36&autoAccept=0&latitude=18.0781927&longit
+ACCEPT 09-14 21:29:11 dur=1708ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756400077&time=36&autoAccept=0&latitude=18.0781927&longit
+ACCEPT 09-14 21:29:26 dur=1743ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756400087&time=36&autoAccept=0&latitude=18.0781265&longit
+ACCEPT 09-14 21:32:49 dur=1697ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756400405&time=36&autoAccept=0&latitude=18.07799333240837
+ACCEPT 09-14 21:33:49 dur=1685ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756400554&time=36&autoAccept=0&latitude=18.07815011590719
+ACCEPT 09-14 21:34:29 dur=1705ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756400566&time=36&autoAccept=0&latitude=18.07809085585177
+ACCEPT 09-14 21:34:34 dur=1727ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756400577&time=36&autoAccept=0&latitude=18.07809085585177
+ACCEPT 09-14 21:35:08 dur=1809ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756400655&time=36&autoAccept=0&latitude=18.07805188000202
+ACCEPT 09-14 21:36:29 dur=1847ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756400798&time=36&autoAccept=0&latitude=18.0781922&longit
+ACCEPT 09-14 21:38:49 dur=1711ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756401013&time=36&autoAccept=0&latitude=18.0781892&longit
+ACCEPT 09-14 21:39:49 dur=1672ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756401013&time=36&autoAccept=0&latitude=18.0781906&longit
+ACCEPT 09-14 21:42:08 dur=1913ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756401013&time=36&autoAccept=0&latitude=18.0781922&longit
+ACCEPT 09-14 21:42:49 dur=1714ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756401013&time=36&autoAccept=0&latitude=18.0781922&longit
+ACCEPT 09-14 21:43:49 dur=1771ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756401428&time=36&autoAccept=0&latitude=18.0781923&longit
+ACCEPT 09-14 21:45:08 dur=1728ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756401585&time=36&autoAccept=0&latitude=18.0781265&longit
+ACCEPT 09-14 21:47:30 dur=1713ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756401758&time=36&autoAccept=0&latitude=18.0782044&longit
+ACCEPT 09-14 21:48:49 dur=1707ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756401904&time=36&autoAccept=0&latitude=18.0781265&longit
+ACCEPT 09-14 21:49:09 dur=1711ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756401859&time=36&autoAccept=0&latitude=18.0782048&longit
+ACCEPT 09-14 21:50:49 dur=1674ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756402073&time=36&autoAccept=0&latitude=18.0781265&longit
+ACCEPT 09-14 21:51:49 dur=1703ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756402154&time=36&autoAccept=0&latitude=18.0781265&longit
+ACCEPT 09-14 21:53:09 dur=1675ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756402239&time=36&autoAccept=0&latitude=18.0782048&longit
+ACCEPT 09-14 21:53:29 dur=1764ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756402154&time=36&autoAccept=0&latitude=18.0782085&longit
+ACCEPT 09-14 21:54:29 dur=1721ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756402390&time=36&autoAccept=0&latitude=18.0781265&longit
+ACCEPT 09-14 21:55:09 dur=1714ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756402498&time=36&autoAccept=0&latitude=18.0782029&longit
+list-poll: n=2023 gap median=0.8s mean=2.3s min=-1.3s max=105.1s
+list-poll duration: median=91ms max=7449ms
+UpdateEx duration: n=153 median=318ms max=7422ms
+AUTO 09-13 23:48:41 GET dur=498ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=164841.117&r=2771bc9&0&sig=dd3bdf
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ເປົາ","OptionsCount":6,"Id":738715,"IsCurrent":0,"Color":"#F4C707","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+===== taxsee_session1_backup.flows =====
+UpdateEx duration: n=434 median=523ms max=9535ms
+AUTO 09-14 07:15:20 GET dur=290ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=001519.833&r=6135d8d&0&sig=74aee9
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+AUTO 09-14 07:15:22 GET dur=308ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=001521.879&r=813bd83&0&sig=5274ad
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+AUTO 09-14 07:15:24 GET dur=265ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/android/v1/auto-assignment/filter/template?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=001524.062&r=10b2
+   resp: {"RecommendedColors":["#0C8BF3","#D63943","#04C6D1","#F4C707","#26D44E","#9867FA","#BADD9D","#FFC3C3","#6D6E74"],"Options":[{"Code":"ZONES_TO","Name":"\"ไปที่\" เขตไหน","SetType":"SET","ReadOnly":0,"IsEnabled":1,"Value":null},{"Code":"PRICE_MIN","Name":"ราคาต่ำสุด","SetType":"DOUBLE","ReadOnly":0,"IsEnabled":1,"Value":null,"Min":0.0,"Max":100000.0},{"Code":"PRICE_TYPES","Name":"วิธีการชำระเงิน","SetType":"SET","ReadOnly":0,"IsEnabled":1,"Value":"PRICE_NAL;PRICE_NONAL","Min":1.0},{"Code":"LEN_MAX_CITY","Name":"ระยะทางในเมืองสูงสุด, กม.","SetType":"DOUBLE","ReadOnly":0,"IsEnabled":1,"Value":null,"Min":0.0,"Max":200.0},{"Code":"LEN_MAX_INTERCITY","Name":"ระยะทางระหว่างเมืองสูงสุด, กม.","SetType
+AUTO 09-14 07:15:45 POST dur=262ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v1/auto-assignment/filter?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=001545.000&r=72c4e7c&0&sig=699c2af
+   req : {"isCurrent":0,"options":[{"Code":"PRICE_MIN","Value":"10000"},{"Code":"PRICE_TYPES","Value":"PRICE_NAL;PRICE_NONAL"},{"Code":"ACCEPT_INTERCITY","Value":"0"},{"Code":"ACCEPT_SUBURBAN","Value":"0"}],"name":"Pao","color":"#0C8BF3","IsAlongWayOrder":0}
+   resp: {"Success":true,"Message":"ได้รับคำขอแล้ว","ID":983092,"UniversalDialog":null,"Error":null}
+AUTO 09-14 07:15:45 GET dur=245ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=001545.383&r=854b9f3&0&sig=a0be4e
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"Pao","OptionsCount":4,"Id":983092,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+AUTO 09-14 07:15:52 POST dur=291ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v1/auto-assignment/filter/983092/active?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=001552.107&r=4707bbf
+   req : {"filterId":983092}
+   resp: {"Success":true,"Message":"เปิดใช้งานการรับงานอัตโนมัติ","UniversalDialog":null,"Error":null}
+AUTO 09-14 07:15:55 GET dur=273ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=001555.280&r=f2bce04&0&sig=e7efa4
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"Pao","OptionsCount":4,"Id":983092,"IsCurrent":1,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+===== taxsee_session2_backup.flows =====
+ACCEPT 09-14 07:17:18 dur=416ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756257736&time=3&autoAccept=0&latitude=18.078241&longitud
+list-poll: n=16 gap median=1.0s mean=6.7s min=1.0s max=14.0s
+list-poll duration: median=347ms max=3594ms
+UpdateEx duration: n=30 median=338ms max=741ms
+AUTO 09-14 07:15:20 GET dur=290ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=001519.833&r=6135d8d&0&sig=74aee9
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+AUTO 09-14 07:15:22 GET dur=308ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=001521.879&r=813bd83&0&sig=5274ad
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+AUTO 09-14 07:15:24 GET dur=265ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/android/v1/auto-assignment/filter/template?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=001524.062&r=10b2
+   resp: {"RecommendedColors":["#0C8BF3","#D63943","#04C6D1","#F4C707","#26D44E","#9867FA","#BADD9D","#FFC3C3","#6D6E74"],"Options":[{"Code":"ZONES_TO","Name":"\"ไปที่\" เขตไหน","SetType":"SET","ReadOnly":0,"IsEnabled":1,"Value":null},{"Code":"PRICE_MIN","Name":"ราคาต่ำสุด","SetType":"DOUBLE","ReadOnly":0,"IsEnabled":1,"Value":null,"Min":0.0,"Max":100000.0},{"Code":"PRICE_TYPES","Name":"วิธีการชำระเงิน","SetType":"SET","ReadOnly":0,"IsEnabled":1,"Value":"PRICE_NAL;PRICE_NONAL","Min":1.0},{"Code":"LEN_MAX_CITY","Name":"ระยะทางในเมืองสูงสุด, กม.","SetType":"DOUBLE","ReadOnly":0,"IsEnabled":1,"Value":null,"Min":0.0,"Max":200.0},{"Code":"LEN_MAX_INTERCITY","Name":"ระยะทางระหว่างเมืองสูงสุด, กม.","SetType
+AUTO 09-14 07:15:45 POST dur=262ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v1/auto-assignment/filter?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=001545.000&r=72c4e7c&0&sig=699c2af
+   req : {"isCurrent":0,"options":[{"Code":"PRICE_MIN","Value":"10000"},{"Code":"PRICE_TYPES","Value":"PRICE_NAL;PRICE_NONAL"},{"Code":"ACCEPT_INTERCITY","Value":"0"},{"Code":"ACCEPT_SUBURBAN","Value":"0"}],"name":"Pao","color":"#0C8BF3","IsAlongWayOrder":0}
+   resp: {"Success":true,"Message":"ได้รับคำขอแล้ว","ID":983092,"UniversalDialog":null,"Error":null}
+AUTO 09-14 07:15:45 GET dur=245ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=001545.383&r=854b9f3&0&sig=a0be4e
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"Pao","OptionsCount":4,"Id":983092,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+AUTO 09-14 07:15:52 POST dur=291ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v1/auto-assignment/filter/983092/active?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=001552.107&r=4707bbf
+   req : {"filterId":983092}
+   resp: {"Success":true,"Message":"เปิดใช้งานการรับงานอัตโนมัติ","UniversalDialog":null,"Error":null}
+AUTO 09-14 07:15:55 GET dur=273ms
+   URL: https://wds-sea.taximaxim.com/Services/Driver.svc/api/v3/auto-assignment/filters?appName=TAXSEE&imei=&udid=7b9acb469ccaef27&rt=001555.280&r=f2bce04&0&sig=e7efa4
+   resp: {"Filters":[{"IsDefault":1,"Name":"ออเดอร์ในเมือง","OptionsCount":0,"IsReadonly":1,"Id":391687,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ออเดอร์ในเขตชานเมืองและเมือง","OptionsCount":0,"IsReadonly":1,"Id":391688,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"ทุกออเดอร์รวมทั้งระหว่างเมือง","OptionsCount":0,"IsReadonly":1,"Id":391689,"IsCurrent":0,"Color":"#0C8BF3","IsAlongWayOrder":false},{"IsDefault":0,"Name":"Pao","OptionsCount":4,"Id":983092,"IsCurrent":1,"Color":"#0C8BF3","IsAlongWayOrder":false}],"FiltersAvailable":1,"AlongWayOrderFiltersAvailable":0,"Success":true,"Message":null,"UniversalDialog":null,"Error":null}
+===== taxsee_login.flows =====
+ACCEPT 09-14 07:17:18 dur=416ms https://wds-sea.taximaxim.com/Services/Driver.svc/OrderAccept?ID=14395001756257736&time=3&autoAccept=0&latitude=18.078241&longitud
+list-poll: n=16 gap median=1.0s mean=6.7s min=1.0s max=14.0s
+list-poll duration: median=347ms max=3594ms
+UpdateEx duration: n=31 median=338ms max=741ms
